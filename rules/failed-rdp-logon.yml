@@ -1,0 +1,19 @@
+title: Failed Remote Desktop Logon
+id: 7e3a8f21-6c4d-4b9a-9f12-8d5e2c1a7b30
+status: experimental
+description: Detects failed Windows remote interactive logon attempts commonly associated with RDP.
+author: Luna
+date: 2026-12-27
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4625
+        LogonType: 10
+    condition: selection
+falsepositives:
+    - Users entering an incorrect password during legitimate remote access
+    - Forgotten or expired credentials
+    - Approved remote-access troubleshooting
+level: medium
